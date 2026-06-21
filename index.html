@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>직장인 MBTI 심리검사 - 나의 회사원 부캐 찾기</title>
+  <meta name="description" content="100개의 직장인 맞춤 질문 중 랜덤 10문항으로 찾아보는 나의 진짜 MBTI와 추천 상품!">
+  <!-- Google Fonts & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- 전체 레이아웃 컨테이너 -->
+  <div class="app-container">
+    
+    <!-- 헤더 영역 -->
+    <header class="app-header">
+      <div class="header-content">
+        <span class="material-symbols-outlined header-icon">badge</span>
+        <h1>직장인 부캐 도감</h1>
+      </div>
+    </header>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="app-main">
+
+      <!-- 1. 시작 화면 -->
+      <section id="start-screen" class="screen active">
+        <div class="card start-card">
+          <div class="start-badge">심리 테스트</div>
+          <div class="card-hero">
+            <span class="material-symbols-outlined hero-icon">work_history</span>
+          </div>
+          <h2 class="start-title">내 직장인 MBTI 유형은?</h2>
+          <p class="start-subtitle">
+            회사 문을 열 때와 닫을 때 완전히 달라지는 나!<br>
+            <strong>딱 10개의 직장인 맞춤 질문</strong>으로 나의 진짜 직장인 부캐 별명과 내 멘탈을 지켜줄 찰떡 쇼핑 추천 상품까지 알아보세요!
+          </p>
+          <button id="start-btn" class="btn btn-primary btn-large ripple">
+            <span class="material-symbols-outlined btn-icon">play_arrow</span>
+            검사 시작하기
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. 검사 화면 -->
+      <section id="quiz-screen" class="screen">
+        <div class="card quiz-card">
+          <!-- 상단 진행 표시기 -->
+          <div class="progress-container">
+            <div class="progress-text-row">
+              <span id="question-counter" class="question-counter">질문 1 / 10</span>
+              <span id="progress-percentage" class="progress-percentage">10%</span>
+            </div>
+            <div class="progress-bar-track">
+              <div id="progress-bar-fill" class="progress-bar-fill" style="width: 10%;"></div>
+            </div>
+          </div>
+
+          <!-- 질문 텍스트 -->
+          <div class="question-container">
+            <p id="question-text" class="question-text">출근길 지하철 안에서 당신은 주로 무엇을 하나요?</p>
+          </div>
+
+          <!-- 답변 옵션 카드 버튼 -->
+          <div class="options-container">
+            <button id="option-a-btn" class="option-card ripple">
+              <span class="option-marker">A</span>
+              <span id="option-a-text" class="option-text">주변 사람들을 관찰하거나 사내 가십을 떠올린다.</span>
+            </button>
+            <button id="option-b-btn" class="option-card ripple">
+              <span class="option-marker">B</span>
+              <span id="option-b-text" class="option-text">이어폰을 깊게 꽂고 눈을 감아 나만의 방어막을 친다.</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 결과 화면 -->
+      <section id="result-screen" class="screen">
+        <!-- 결과 카드 -->
+        <div class="card result-card">
+          <div class="result-header">
+            <div class="result-badge">검사 완료</div>
+            <h3 id="result-mbti" class="result-mbti">ESTJ</h3>
+            <h2 id="result-title" class="result-title">엑셀로 세상을 지배하는 꼰대 꿈나무</h2>
+          </div>
+
+          <hr class="divider">
+
+          <!-- 설명 섹션 -->
+          <div class="result-section">
+            <h4 class="section-title">
+              <span class="material-symbols-outlined section-icon">assignment_ind</span>
+              성향 분석
+            </h4>
+            <p id="result-description" class="result-description">
+              체계와 논리를 목숨처럼 아끼며 팩트 폭격기가 기본 무기인 극강의 효율주의 직장인입니다. 지시 사항은 칼같이 수행하고 일을 미루는 동료를 보면 고혈압이 옵니다. 가끔 차갑고 무섭다는 소리를 듣지만, 팀을 살려내는 최고의 해결사입니다.
+            </p>
+          </div>
+
+          <!-- 쇼핑몰 추천 상품 섹션 -->
+          <div class="result-section product-section">
+            <h4 class="section-title">
+              <span class="material-symbols-outlined section-icon">shopping_bag</span>
+              회사 생활 필수 구원템 추천
+            </h4>
+            <div class="product-card">
+              <div class="product-info-row">
+                <span class="material-symbols-outlined product-box-icon">featured_play_list</span>
+                <div class="product-text-group">
+                  <span id="product-name" class="product-name">다기능 스마트 모니터 스탠드 & 책상 정리함</span>
+                  <span id="product-reason" class="product-reason">소수점 아래까지 완벽히 맞아떨어지는 책상 정리 각도로 극도의 마인드 컨트롤과 효율을 선사합니다.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 하단 액션 버튼 그룹 -->
+          <div class="result-actions">
+            <button id="restart-btn" class="btn btn-secondary ripple">
+              <span class="material-symbols-outlined btn-icon">replay</span>
+              다시 테스트하기
+            </button>
+            <button id="share-btn" class="btn btn-primary ripple">
+              <span class="material-symbols-outlined btn-icon">share</span>
+              결과 공유하기
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 푸터 영역 -->
+    <footer class="app-footer">
+      <p>&copy; 2026 직장인 부캐 도감. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
